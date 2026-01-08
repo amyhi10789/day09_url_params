@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amy's Secret Room</title>
+</head>
+
+<body style="background-color: black">
+    <h3 id="greeting" style="color: rgb(44, 255, 2)">|| -- LOCKED: CODE NECESSARY FOR ENTRY -- ||</h1>
+        <p id="theme-display" style="color: rgb(44, 255, 2)">Please enter the correct user and code to access the secret
+            files.
+        </p>
+        <h4 id="notdecided" style="color: rgb(44, 255, 2)">Hints: </h4>
+        <ul id="list" style="color: rgb(44, 255, 2)">
+            <li> Code consists of 6 characters </li>
+            <li> Must enter a username before entering code </li>
+            <li> Code (and user) must be entered in a specific format </li>
+            <li> Code becomes more decipherable if you are an acquaintance of Amy Wang</li>
+        </ul>
+</body>
+
+<script>
+    // Get the query string from the current URL
+    const queryString = window.location.search;
+
+    // Parse the parameters
+    const urlParams = new URLSearchParams(queryString);
+
+    // Extract specific values
+    let user = urlParams.get("user");
+    let code = urlParams.get("code");
+
+    // Update the UI
+
+    if (user === "AMY_WANG" && code === "10789") {
+        document.getElementById("notdecided").style.display = "none"
+        document.getElementById("list").style.display = "none"
+        document.getElementById("greeting").innerText = "WELCOME BACK " + user + ", THE FILES TO ACCESS ARE BELOW:";
+        document.getElementById("theme-display").innerHTML = '<a href="https://youtu.be/XnygT6ANLzQ?si=Vc3oqawJc3wF5pP5&t=25" style="color: rgb(44, 255, 2)">ACCESS FILE</a>';
+    }
+
+</script>
+
+</html>
